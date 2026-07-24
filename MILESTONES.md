@@ -12,12 +12,13 @@ a better direction. Decisions that affect later work are recorded below.
 | [05 — Region, difficulty, and flag presentation](milestones/05-region-difficulty-flags.md) | Region and difficulty setup with level, upright flag artwork | Complete |
 | [06 — Adaptive trip length](milestones/06-adaptive-trip-length.md) | Region trips use each available country once, capped at ten stops | Complete |
 | [07 — Footer cleanup](milestones/07-footer-cleanup.md) | Remove the unnecessary footer claims and reclaim the page space | Complete |
-| [08 — Complete country set](milestones/08-complete-country-set.md) | Expand the game to all 195 UN member and observer states | In progress |
+| [08 — Complete country set](milestones/08-complete-country-set.md) | Expand the game to all 195 UN member and observer states | Complete |
 
 ## Current iteration
 
-Milestone 08 is active. The complete country dataset and matching flags are in
-place; build, gameplay validation, and its public release are pending.
+Milestone 08 is complete and publicly released. The milestone files remain the
+working record for future iterations; new decisions should extend or revise
+them rather than treating this plan as fixed.
 
 ## Decision log
 

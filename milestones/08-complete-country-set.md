@@ -36,8 +36,16 @@ United Nations member states plus the Holy See and State of Palestine.
 - [x] Run the production build successfully.
 - [x] Verify worldwide and regional gameplay in the browser.
 
-## Release — pending
+## Release — complete
 
-- [ ] Commit and push the validated source.
-- [ ] Save and deploy a new public Sites version.
-- [ ] Verify the production deployment succeeded.
+- [x] Commit and push the validated source.
+- [x] Save and deploy Sites version 5 publicly.
+- [x] Verify the production deployment succeeded.
+
+## Release
+
+- Sites version: 5
+- Public URL:
+  `https://passport-dash-game.anthonyoconnorchatgp.chatgpt.site`
+- Production verification: the setup displayed 195 countries and all six
+  updated region totals, with no browser errors.
