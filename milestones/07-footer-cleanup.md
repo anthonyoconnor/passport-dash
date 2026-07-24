@@ -10,9 +10,15 @@ claims or unused vertical space.
 - [x] Remove the three footer text items and separators.
 - [x] Remove the unused desktop and responsive footer styles.
 
-## Release — pending
+## Release — complete
 
 - [x] Run the production build successfully.
-- [ ] Commit and push the validated source.
-- [ ] Save and deploy a new public Sites version.
-- [ ] Verify the production deployment succeeded.
+- [x] Commit and push the validated source.
+- [x] Save and deploy Sites version 4 publicly.
+- [x] Verify the production deployment succeeded.
+
+## Release
+
+- Sites version: 4
+- Public URL:
+  `https://passport-dash-game.anthonyoconnorchatgp.chatgpt.site`
