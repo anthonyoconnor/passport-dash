@@ -23,6 +23,6 @@ Publish the exact validated Passport Dash source through Sites.
 
 ## Upcoming iteration
 
-The first public release remains complete. Work now continues in
-[Milestone 05 — Region, difficulty, and flag presentation](05-region-difficulty-flags.md);
-its implementation, validation, and replacement public release are pending.
+The first public release remains complete. Its follow-up region and difficulty
+iteration is recorded as complete in
+[Milestone 05 — Region, difficulty, and flag presentation](05-region-difficulty-flags.md).

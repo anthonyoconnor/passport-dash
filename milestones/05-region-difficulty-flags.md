@@ -48,14 +48,20 @@ two existing matching modes, ten-stop rounds, and quick travel-journal feel.
 - [x] Check level flag presentation and usable layouts at desktop and narrow
   mobile widths.
 
-## Public release — pending
+## Public release — complete
 
 - [x] Run the production build successfully.
-- [ ] Commit the exact validated source as a logical iteration.
-- [ ] Push the validated source to the existing Sites project.
-- [ ] Package and save a new Sites version.
-- [ ] Deploy that version publicly with no authentication.
-- [ ] Verify production success and the public URL.
+- [x] Commit the exact validated source as a logical iteration.
+- [x] Push the validated source to the existing Sites project.
+- [x] Package and save a new Sites version.
+- [x] Deploy that version publicly with no authentication.
+- [x] Verify production success and the public URL.
+
+## Release
+
+- Version: 2
+- Access: Public, no authentication required
+- Production: https://passport-dash-game.anthonyoconnorchatgp.chatgpt.site
 
 ## Adaptation rule
 

@@ -9,13 +9,13 @@ a better direction. Decisions that affect later work are recorded below.
 | [02 — Playable game](milestones/02-playable-game.md) | Both 10-round modes, scoring, feedback, and results | Complete |
 | [03 — Browser validation](milestones/03-browser-validation.md) | Important desktop and mobile gameplay paths verified | Complete |
 | [04 — Public release](milestones/04-public-release.md) | Validated build saved and deployed publicly with Sites | Complete |
-| [05 — Region, difficulty, and flag presentation](milestones/05-region-difficulty-flags.md) | Region and difficulty setup with level, upright flag artwork | In progress |
+| [05 — Region, difficulty, and flag presentation](milestones/05-region-difficulty-flags.md) | Region and difficulty setup with level, upright flag artwork | Complete |
 
 ## Current iteration
 
-Milestone 05 is the active milestone. Implementation and focused browser
-validation are complete; its replacement public release is pending. The
-completed milestones above remain the record of the first public version.
+Milestone 05 is complete and publicly released. The milestone files remain the
+working record for future iterations; new decisions should extend or revise
+them rather than treating this plan as fixed.
 
 ## Decision log
 
