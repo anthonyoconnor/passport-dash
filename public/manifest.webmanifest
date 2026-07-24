@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Passport Dash — Flag & Country Game",
+  "short_name": "Passport Dash",
+  "description": "Match real flags and countries across a playful ten-stop trip.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#176a70",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

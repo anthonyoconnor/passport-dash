@@ -220,6 +220,12 @@ export default function Home() {
   }
 
   useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    }
+  }, []);
+
+  useEffect(() => {
     if (stage !== "playing" || answered || !currentRound) return;
 
     function handleKeyDown(event: KeyboardEvent) {

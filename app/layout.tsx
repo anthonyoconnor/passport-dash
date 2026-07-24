@@ -19,6 +19,15 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Match real flags and countries across a fast, playful trip of up to ten stops.",
     applicationName: "Passport Dash",
+    manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    },
+    appleWebApp: {
+      capable: true,
+      title: "Passport Dash",
+      statusBarStyle: "default",
+    },
     openGraph: {
       type: "website",
       url: "/",
