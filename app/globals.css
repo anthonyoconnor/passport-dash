@@ -898,7 +898,7 @@ main {
 .route-progress {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(var(--stop-count, 10), 1fr);
   align-items: center;
   gap: 7px;
 }
@@ -1323,7 +1323,7 @@ main {
 
 .stamp-book {
   display: grid;
-  grid-template-columns: repeat(10, minmax(48px, 1fr));
+  grid-template-columns: repeat(var(--stamp-columns, 10), minmax(48px, 1fr));
   gap: 10px;
   width: 100%;
   margin-top: 28px;
@@ -1490,7 +1490,8 @@ footer {
   }
 
   .stamp-book {
-    grid-template-columns: repeat(5, minmax(52px, 1fr));
+    grid-template-columns:
+      repeat(var(--stamp-columns-mobile, 5), minmax(52px, 1fr));
   }
 }
 
@@ -1664,7 +1665,7 @@ footer {
   }
 
   .stamp-book {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(var(--stamp-columns-mobile, 5), 1fr);
     gap: 7px;
   }
 

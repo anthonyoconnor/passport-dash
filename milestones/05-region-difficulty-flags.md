@@ -69,3 +69,9 @@ If a region does not contain enough eligible countries for a planned
 difficulty rule, preserve the requested choice count and a valid correct answer
 first, then fall back to the worldwide distractor pool. Record any material
 change here before release.
+
+## Superseded trip rule
+
+Milestone 06 replaces the ten-stop target cycling introduced here. Regional
+trips now use each eligible target once and stop at the actual pool size, with
+ten remaining the maximum.

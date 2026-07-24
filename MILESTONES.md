@@ -10,12 +10,12 @@ a better direction. Decisions that affect later work are recorded below.
 | [03 — Browser validation](milestones/03-browser-validation.md) | Important desktop and mobile gameplay paths verified | Complete |
 | [04 — Public release](milestones/04-public-release.md) | Validated build saved and deployed publicly with Sites | Complete |
 | [05 — Region, difficulty, and flag presentation](milestones/05-region-difficulty-flags.md) | Region and difficulty setup with level, upright flag artwork | Complete |
+| [06 — Adaptive trip length](milestones/06-adaptive-trip-length.md) | Region trips use each available country once, capped at ten stops | In progress |
 
 ## Current iteration
 
-Milestone 05 is complete and publicly released. The milestone files remain the
-working record for future iterations; new decisions should extend or revise
-them rather than treating this plan as fixed.
+Milestone 06 is active. The adaptive trip logic and focused browser validation
+are complete; its replacement public release is pending.
 
 ## Decision log
 
@@ -24,15 +24,14 @@ them rather than treating this plan as fixed.
 - Use 65 real sovereign countries with ISO 3166-1 alpha-2 codes.
 - Vendor 65 accurate 4×3 SVGs from the MIT-licensed `flag-icons` package so
   deployed gameplay never depends on a third-party flag server.
-- Run 10 rounds per game with no repeated target countries.
+- Cap every trip at 10 stops with no repeated target countries. Regions with
+  fewer than 10 countries use their exact available count.
 - Award 100 points per correct answer and show stamps, accuracy, and best streak.
 - Choose two same-region distractors when possible and two global distractors.
 - Keep progress device-local for the active page only; refreshing starts a new trip.
 - Add a World option plus regional trip filters without introducing a data
   service.
 - Use Easy, Medium, and Hard settings with exactly 2, 4, and 6 answer choices.
-- Keep ten stops in every trip. Regional pools cycle only after every eligible
-  country appears, with no immediate repeat between cycles.
 - Prefer regional distractors and use worldwide fallbacks only when a regional
   pool cannot supply enough unique choices.
 - Present every flag level and rectangular, without decorative rotation.

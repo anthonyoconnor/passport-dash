@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase,
     title: "Passport Dash — Flag & Country Game",
     description:
-      "Match real flags and countries across a fast, playful ten-stop world trip.",
+      "Match real flags and countries across a fast, playful trip of up to ten stops.",
     applicationName: "Passport Dash",
     openGraph: {
       type: "website",

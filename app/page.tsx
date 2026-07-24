@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { COUNTRIES, type Country, type Region } from "./countries";
 
 type GameMode = "flag-to-country" | "country-to-flag";
@@ -18,7 +18,7 @@ type AnswerRecord = {
   correct: boolean;
 };
 
-const ROUND_COUNT = 10;
+const MAX_ROUND_COUNT = 10;
 const POINTS_PER_CORRECT = 100;
 const REGIONS: { value: Region; slug: string }[] = [
   { value: "North America", slug: "north-america" },
@@ -98,22 +98,10 @@ function makeGame(
     selectedRegion === "World"
       ? COUNTRIES
       : COUNTRIES.filter((country) => country.region === selectedRegion);
-  const targets: Country[] = [];
-
-  while (targets.length < ROUND_COUNT) {
-    const batch = shuffled(targetPool);
-    const previousTarget = targets.at(-1);
-
-    if (
-      previousTarget &&
-      batch.length > 1 &&
-      batch[0].code === previousTarget.code
-    ) {
-      [batch[0], batch[1]] = [batch[1], batch[0]];
-    }
-
-    targets.push(...batch.slice(0, ROUND_COUNT - targets.length));
-  }
+  const targets = shuffled(targetPool).slice(
+    0,
+    Math.min(MAX_ROUND_COUNT, targetPool.length),
+  );
 
   return targets.map((target) => ({
     target,
@@ -167,6 +155,7 @@ export default function Home() {
     selectedRegion === "World"
       ? COUNTRIES.length
       : COUNTRIES.filter((country) => country.region === selectedRegion).length;
+  const tripStopCount = Math.min(MAX_ROUND_COUNT, regionCountryCount);
   const accuracy =
     rounds.length > 0 ? Math.round((correctCount / rounds.length) * 100) : 0;
   const accuracyRatio = rounds.length > 0 ? correctCount / rounds.length : 0;
@@ -263,7 +252,7 @@ export default function Home() {
         <div className="trip-facts" aria-label="Game format">
           <span>{selectedRegion === "World" ? "Whole world" : selectedRegion}</span>
           <span>{difficultyConfig.optionCount} choices</span>
-          <span>{ROUND_COUNT} stops</span>
+          <span>{tripStopCount} stops</span>
         </div>
       </header>
 
@@ -275,7 +264,7 @@ export default function Home() {
               <h1 id="home-title">How well do you know the world?</h1>
               <p className="hero-intro">
                 Pick a region, choose your challenge, then match flags and
-                countries across ten quick stops.
+                countries across up to ten quick stops.
               </p>
 
               <div className="flight-path" aria-hidden="true">
@@ -283,14 +272,16 @@ export default function Home() {
                 <span className="route-line" />
                 <span className="route-plane">✈</span>
                 <span className="route-line" />
-                <span className="route-stop">{ROUND_COUNT}</span>
+                <span className="route-stop">{tripStopCount}</span>
               </div>
             </div>
 
             <div className="setup-panel" aria-label="Choose your trip settings">
               <div className="setup-heading">
                 <span className="ticket-label">1 · Pick a destination</span>
-                <span className="trip-length">{regionCountryCount} countries</span>
+                <span className="trip-length">
+                  {regionCountryCount} countries · {tripStopCount} stops
+                </span>
               </div>
 
               <fieldset className="region-fieldset">
@@ -372,7 +363,8 @@ export default function Home() {
                       ? "Whole world"
                       : selectedRegion}
                   </strong>{" "}
-                  selected · {regionCountryCount} countries in the pool
+                  selected · {tripStopCount}-stop trip from a{" "}
+                  {regionCountryCount}-country pool
                 </p>
               </fieldset>
 
@@ -403,7 +395,7 @@ export default function Home() {
             <div className="mode-panel" aria-label="Choose a game mode">
               <div className="mode-panel-heading">
                 <span className="ticket-label">3 · Choose your route</span>
-                <span className="trip-length">About 2 minutes</span>
+                <span className="trip-length">A quick trip</span>
               </div>
 
               <button
@@ -485,7 +477,15 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="route-progress" aria-label="Round progress">
+            <div
+              className="route-progress"
+              aria-label="Round progress"
+              style={
+                {
+                  "--stop-count": rounds.length,
+                } as CSSProperties
+              }
+            >
               {Array.from({ length: rounds.length }, (_, index) => (
                 <span
                   key={index}
@@ -679,7 +679,16 @@ export default function Home() {
                 </span>
               </div>
 
-              <div className="stamp-book" aria-label="Round results">
+              <div
+                className="stamp-book"
+                aria-label="Round results"
+                style={
+                  {
+                    "--stamp-columns": rounds.length,
+                    "--stamp-columns-mobile": Math.min(rounds.length, 5),
+                  } as CSSProperties
+                }
+              >
                 {answers.map((answer, index) => (
                   <span
                     key={`${answer.country.code}-${index}`}
