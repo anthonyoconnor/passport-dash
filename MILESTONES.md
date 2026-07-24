@@ -8,7 +8,7 @@ a better direction. Decisions that affect later work are recorded below.
 | [01 — Foundation](milestones/01-foundation.md) | Sites project, real flag source, game rules, and visual system | Complete |
 | [02 — Playable game](milestones/02-playable-game.md) | Both 10-round modes, scoring, feedback, and results | Complete |
 | [03 — Browser validation](milestones/03-browser-validation.md) | Important desktop and mobile gameplay paths verified | Complete |
-| [04 — Public release](milestones/04-public-release.md) | Validated build saved and deployed publicly with Sites | In progress |
+| [04 — Public release](milestones/04-public-release.md) | Validated build saved and deployed publicly with Sites | Complete |
 
 ## Decision log
 
