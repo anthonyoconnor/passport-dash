@@ -26,3 +26,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+## BlankMap World simple.svg
+
+The region selector uses the public-domain `BlankMap World simple.svg` from
+Wikimedia Commons. The artwork is derived from materials that originated in
+the United States Central Intelligence Agency's World Factbook.
+
+Source:
+https://commons.wikimedia.org/wiki/File:BlankMap_World_simple.svg

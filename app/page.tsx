@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COUNTRIES, type Country } from "./countries";
+import { COUNTRIES, type Country, type Region } from "./countries";
 
 type GameMode = "flag-to-country" | "country-to-flag";
 type GameStage = "home" | "playing" | "results";
+type RegionSelection = "World" | Region;
+type Difficulty = "easy" | "medium" | "hard";
 
 type Round = {
   target: Country;
@@ -18,6 +20,34 @@ type AnswerRecord = {
 
 const ROUND_COUNT = 10;
 const POINTS_PER_CORRECT = 100;
+const REGIONS: { value: Region; slug: string }[] = [
+  { value: "North America", slug: "north-america" },
+  { value: "South America", slug: "south-america" },
+  { value: "Europe", slug: "europe" },
+  { value: "Africa", slug: "africa" },
+  { value: "Asia", slug: "asia" },
+  { value: "Oceania", slug: "oceania" },
+];
+const DIFFICULTIES: {
+  value: Difficulty;
+  label: string;
+  optionCount: 2 | 4 | 6;
+  note: string;
+}[] = [
+  { value: "easy", label: "Easy", optionCount: 2, note: "Two quick picks" },
+  {
+    value: "medium",
+    label: "Medium",
+    optionCount: 4,
+    note: "Four possible stops",
+  },
+  {
+    value: "hard",
+    label: "Hard",
+    optionCount: 6,
+    note: "Six tricky choices",
+  },
+];
 
 function shuffled<T>(items: T[]): T[] {
   const copy = [...items];
@@ -28,40 +58,67 @@ function shuffled<T>(items: T[]): T[] {
   return copy;
 }
 
-function makeOptions(target: Country): Country[] {
-  const sameRegion = shuffled(
-    COUNTRIES.filter(
-      (country) =>
-        country.region === target.region && country.code !== target.code,
-    ),
+function makeOptions(
+  target: Country,
+  selectedRegion: RegionSelection,
+  optionCount: number,
+): Country[] {
+  const distractorCount = optionCount - 1;
+  const primaryPool = COUNTRIES.filter(
+    (country) =>
+      country.code !== target.code &&
+      country.region ===
+        (selectedRegion === "World" ? target.region : selectedRegion),
   );
-  const elsewhere = shuffled(
-    COUNTRIES.filter(
-      (country) =>
-        country.region !== target.region && country.code !== target.code,
-    ),
+  const primaryCount =
+    selectedRegion === "World"
+      ? Math.min(Math.ceil(distractorCount / 2), primaryPool.length)
+      : Math.min(distractorCount, primaryPool.length);
+  const distractors = shuffled(primaryPool).slice(0, primaryCount);
+  const usedCodes = new Set([
+    target.code,
+    ...distractors.map((country) => country.code),
+  ]);
+  const fallback = shuffled(
+    COUNTRIES.filter((country) => !usedCodes.has(country.code)),
   );
-  const distractors = [...sameRegion.slice(0, 2), ...elsewhere.slice(0, 2)];
 
-  if (distractors.length < 4) {
-    const existingCodes = new Set([
-      target.code,
-      ...distractors.map((country) => country.code),
-    ]);
-    distractors.push(
-      ...shuffled(
-        COUNTRIES.filter((country) => !existingCodes.has(country.code)),
-      ).slice(0, 4 - distractors.length),
-    );
-  }
+  distractors.push(
+    ...fallback.slice(0, Math.max(0, distractorCount - distractors.length)),
+  );
 
   return shuffled([target, ...distractors]);
 }
 
-function makeGame(): Round[] {
-  return shuffled(COUNTRIES)
-    .slice(0, ROUND_COUNT)
-    .map((target) => ({ target, options: makeOptions(target) }));
+function makeGame(
+  selectedRegion: RegionSelection,
+  optionCount: number,
+): Round[] {
+  const targetPool =
+    selectedRegion === "World"
+      ? COUNTRIES
+      : COUNTRIES.filter((country) => country.region === selectedRegion);
+  const targets: Country[] = [];
+
+  while (targets.length < ROUND_COUNT) {
+    const batch = shuffled(targetPool);
+    const previousTarget = targets.at(-1);
+
+    if (
+      previousTarget &&
+      batch.length > 1 &&
+      batch[0].code === previousTarget.code
+    ) {
+      [batch[0], batch[1]] = [batch[1], batch[0]];
+    }
+
+    targets.push(...batch.slice(0, ROUND_COUNT - targets.length));
+  }
+
+  return targets.map((target) => ({
+    target,
+    options: makeOptions(target, selectedRegion, optionCount),
+  }));
 }
 
 function Flag({
@@ -86,6 +143,9 @@ function Flag({
 export default function Home() {
   const [stage, setStage] = useState<GameStage>("home");
   const [mode, setMode] = useState<GameMode>("flag-to-country");
+  const [selectedRegion, setSelectedRegion] =
+    useState<RegionSelection>("World");
+  const [difficulty, setDifficulty] = useState<Difficulty>("medium");
   const [rounds, setRounds] = useState<Round[]>([]);
   const [roundIndex, setRoundIndex] = useState(0);
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
@@ -101,10 +161,19 @@ export default function Home() {
   const answered = selectedCode !== null;
   const selectedIsCorrect =
     answered && selectedCode === currentRound?.target.code;
+  const difficultyConfig =
+    DIFFICULTIES.find((item) => item.value === difficulty) ?? DIFFICULTIES[1];
+  const regionCountryCount =
+    selectedRegion === "World"
+      ? COUNTRIES.length
+      : COUNTRIES.filter((country) => country.region === selectedRegion).length;
+  const accuracy =
+    rounds.length > 0 ? Math.round((correctCount / rounds.length) * 100) : 0;
+  const accuracyRatio = rounds.length > 0 ? correctCount / rounds.length : 0;
 
   function startGame(nextMode: GameMode) {
     setMode(nextMode);
-    setRounds(makeGame());
+    setRounds(makeGame(selectedRegion, difficultyConfig.optionCount));
     setRoundIndex(0);
     setSelectedCode(null);
     setScore(0);
@@ -143,7 +212,7 @@ export default function Home() {
     if (!answered || advanceLocked.current) return;
     advanceLocked.current = true;
 
-    if (roundIndex === ROUND_COUNT - 1) {
+    if (roundIndex === rounds.length - 1) {
       setStage("results");
       return;
     }
@@ -192,9 +261,9 @@ export default function Home() {
           </span>
         </button>
         <div className="trip-facts" aria-label="Game format">
-          <span>10 stops</span>
-          <span>5 choices</span>
-          <span>1 passport</span>
+          <span>{selectedRegion === "World" ? "Whole world" : selectedRegion}</span>
+          <span>{difficultyConfig.optionCount} choices</span>
+          <span>{ROUND_COUNT} stops</span>
         </div>
       </header>
 
@@ -205,8 +274,8 @@ export default function Home() {
               <p className="eyebrow">Your next trip starts here</p>
               <h1 id="home-title">How well do you know the world?</h1>
               <p className="hero-intro">
-                Match flags and countries across ten quick stops. Every right
-                answer earns a fresh passport stamp.
+                Pick a region, choose your challenge, then match flags and
+                countries across ten quick stops.
               </p>
 
               <div className="flight-path" aria-hidden="true">
@@ -214,13 +283,126 @@ export default function Home() {
                 <span className="route-line" />
                 <span className="route-plane">✈</span>
                 <span className="route-line" />
-                <span className="route-stop">10</span>
+                <span className="route-stop">{ROUND_COUNT}</span>
               </div>
+            </div>
+
+            <div className="setup-panel" aria-label="Choose your trip settings">
+              <div className="setup-heading">
+                <span className="ticket-label">1 · Pick a destination</span>
+                <span className="trip-length">{regionCountryCount} countries</span>
+              </div>
+
+              <fieldset className="region-fieldset">
+                <legend>World region</legend>
+                <button
+                  className={`world-choice ${selectedRegion === "World" ? "is-selected" : ""}`}
+                  type="button"
+                  aria-pressed={selectedRegion === "World"}
+                  onClick={() => setSelectedRegion("World")}
+                >
+                  <span aria-hidden="true">◎</span>
+                  <span>
+                    <strong>Whole world</strong>
+                    <small>{COUNTRIES.length} countries</small>
+                  </span>
+                  <span className="selection-check" aria-hidden="true">
+                    ✓
+                  </span>
+                </button>
+
+                <div className="world-map-stage">
+                  <img
+                    className="world-map-image"
+                    src="/world-map.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  {REGIONS.map((region) => {
+                    const countryCount = COUNTRIES.filter(
+                      (country) => country.region === region.value,
+                    ).length;
+                    const isSelected = selectedRegion === region.value;
+
+                    return (
+                      <button
+                        key={region.value}
+                        className={`map-region map-region-${region.slug} ${isSelected ? "is-selected" : ""}`}
+                        type="button"
+                        aria-label={`${region.value}, ${countryCount} countries`}
+                        aria-pressed={isSelected}
+                        title={`${region.value} · ${countryCount} countries`}
+                        onClick={() => setSelectedRegion(region.value)}
+                      >
+                        <span className="map-region-label">
+                          <strong>{region.value}</strong>
+                          <small>{countryCount} countries</small>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="region-chip-list" aria-label="Region choices">
+                  {REGIONS.map((region) => {
+                    const countryCount = COUNTRIES.filter(
+                      (country) => country.region === region.value,
+                    ).length;
+                    const isSelected = selectedRegion === region.value;
+
+                    return (
+                      <button
+                        key={region.value}
+                        className={`region-chip ${isSelected ? "is-selected" : ""}`}
+                        type="button"
+                        aria-label={`${region.value}, ${countryCount} countries`}
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedRegion(region.value)}
+                      >
+                        <strong>{region.value}</strong>
+                        <small>{countryCount} countries</small>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <p className="region-summary" aria-live="polite">
+                  <strong>
+                    {selectedRegion === "World"
+                      ? "Whole world"
+                      : selectedRegion}
+                  </strong>{" "}
+                  selected · {regionCountryCount} countries in the pool
+                </p>
+              </fieldset>
+
+              <fieldset className="difficulty-fieldset">
+                <legend>2 · Choose difficulty</legend>
+                <div className="difficulty-options">
+                  {DIFFICULTIES.map((item) => {
+                    const isSelected = difficulty === item.value;
+
+                    return (
+                      <button
+                        key={item.value}
+                        className={`difficulty-button ${isSelected ? "is-selected" : ""}`}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => setDifficulty(item.value)}
+                      >
+                        <strong>{item.label}</strong>
+                        <span>{item.optionCount} choices</span>
+                        <small>{item.note}</small>
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
             </div>
 
             <div className="mode-panel" aria-label="Choose a game mode">
               <div className="mode-panel-heading">
-                <span className="ticket-label">Choose your route</span>
+                <span className="ticket-label">3 · Choose your route</span>
                 <span className="trip-length">About 2 minutes</span>
               </div>
 
@@ -264,20 +446,6 @@ export default function Home() {
                 </span>
               </button>
             </div>
-
-            <aside className="passport-cover" aria-label="Passport Dash game card">
-              <span className="passport-kicker">Global explorer</span>
-              <span className="passport-globe" aria-hidden="true">
-                ◎
-              </span>
-              <strong>Passport</strong>
-              <span className="passport-subtitle">Quiz edition</span>
-              <div className="passport-stamps" aria-hidden="true">
-                <span>JP</span>
-                <span>BR</span>
-                <span>KE</span>
-              </div>
-            </aside>
           </section>
         )}
 
@@ -291,8 +459,15 @@ export default function Home() {
                     : "Find that flag"}
                 </p>
                 <h2>
-                  Stop {roundIndex + 1} of {ROUND_COUNT}
+                  Stop {roundIndex + 1} of {rounds.length}
                 </h2>
+                <p className="game-route-meta">
+                  {selectedRegion === "World" ? "Whole world" : selectedRegion}
+                  <span aria-hidden="true"> · </span>
+                  {difficultyConfig.label}
+                  <span aria-hidden="true"> · </span>
+                  {difficultyConfig.optionCount} choices
+                </p>
               </div>
               <div className="hud-scores" aria-label="Current game stats">
                 <span>
@@ -311,7 +486,7 @@ export default function Home() {
             </div>
 
             <div className="route-progress" aria-label="Round progress">
-              {Array.from({ length: ROUND_COUNT }, (_, index) => (
+              {Array.from({ length: rounds.length }, (_, index) => (
                 <span
                   key={index}
                   className={
@@ -354,7 +529,9 @@ export default function Home() {
                     </div>
                   </>
                 )}
-                <p className="keyboard-hint">Press 1–5 or tap an answer.</p>
+                <p className="keyboard-hint">
+                  Press 1–{currentRound.options.length} or tap an answer.
+                </p>
               </div>
 
               <div className="answers-panel">
@@ -446,7 +623,7 @@ export default function Home() {
                         type="button"
                         onClick={nextRound}
                       >
-                        {roundIndex === ROUND_COUNT - 1
+                        {roundIndex === rounds.length - 1
                           ? "See trip summary"
                           : "Next stop"}
                         <span aria-hidden="true">→</span>
@@ -465,32 +642,36 @@ export default function Home() {
               <span className="ticket-label">Journey complete</span>
               <p className="eyebrow">Final travel log</p>
               <h1 id="results-title">
-                {correctCount >= 9
+                {accuracyRatio >= 0.9
                   ? "World-class explorer!"
-                  : correctCount >= 7
+                  : accuracyRatio >= 0.7
                     ? "Seasoned traveler!"
-                    : correctCount >= 4
+                    : accuracyRatio >= 0.4
                       ? "Great first journey!"
                       : "Your passport is just getting started!"}
               </h1>
               <p>
-                You matched {correctCount} of {ROUND_COUNT} destinations in{" "}
+                You matched {correctCount} of {rounds.length} destinations in{" "}
                 {mode === "flag-to-country"
                   ? "Flag → Country"
                   : "Country → Flag"}
-                .
+                , exploring{" "}
+                {selectedRegion === "World"
+                  ? "the whole world"
+                  : selectedRegion}
+                {" "}on {difficultyConfig.label.toLowerCase()}.
               </p>
 
               <div className="final-score">
                 <span>
                   <small>Score</small>
                   <strong>
-                    {score} <em>/ {ROUND_COUNT * POINTS_PER_CORRECT}</em>
+                    {score} <em>/ {rounds.length * POINTS_PER_CORRECT}</em>
                   </strong>
                 </span>
                 <span>
                   <small>Accuracy</small>
-                  <strong>{correctCount * 10}%</strong>
+                  <strong>{accuracy}%</strong>
                 </span>
                 <span>
                   <small>Best streak</small>
@@ -545,7 +726,7 @@ export default function Home() {
                   type="button"
                   onClick={returnHome}
                 >
-                  Switch game mode
+                  Change trip setup
                 </button>
               </div>
             </div>

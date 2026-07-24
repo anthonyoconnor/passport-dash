@@ -9,6 +9,13 @@ a better direction. Decisions that affect later work are recorded below.
 | [02 — Playable game](milestones/02-playable-game.md) | Both 10-round modes, scoring, feedback, and results | Complete |
 | [03 — Browser validation](milestones/03-browser-validation.md) | Important desktop and mobile gameplay paths verified | Complete |
 | [04 — Public release](milestones/04-public-release.md) | Validated build saved and deployed publicly with Sites | Complete |
+| [05 — Region, difficulty, and flag presentation](milestones/05-region-difficulty-flags.md) | Region and difficulty setup with level, upright flag artwork | In progress |
+
+## Current iteration
+
+Milestone 05 is the active milestone. Implementation and focused browser
+validation are complete; its replacement public release is pending. The
+completed milestones above remain the record of the first public version.
 
 ## Decision log
 
@@ -21,3 +28,11 @@ a better direction. Decisions that affect later work are recorded below.
 - Award 100 points per correct answer and show stamps, accuracy, and best streak.
 - Choose two same-region distractors when possible and two global distractors.
 - Keep progress device-local for the active page only; refreshing starts a new trip.
+- Add a World option plus regional trip filters without introducing a data
+  service.
+- Use Easy, Medium, and Hard settings with exactly 2, 4, and 6 answer choices.
+- Keep ten stops in every trip. Regional pools cycle only after every eligible
+  country appears, with no immediate repeat between cycles.
+- Prefer regional distractors and use worldwide fallbacks only when a regional
+  pool cannot supply enough unique choices.
+- Present every flag level and rectangular, without decorative rotation.

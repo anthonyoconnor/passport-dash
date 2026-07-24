@@ -20,3 +20,9 @@ Publish the exact validated Passport Dash source through Sites.
 - Version: 1
 - Access: Public, no authentication required
 - Production: https://passport-dash-game.anthonyoconnorchatgp.chatgpt.site
+
+## Upcoming iteration
+
+The first public release remains complete. Work now continues in
+[Milestone 05 — Region, difficulty, and flag presentation](05-region-difficulty-flags.md);
+its implementation, validation, and replacement public release are pending.
