@@ -30,8 +30,19 @@ load, including access to every one of the 195 bundled flags.
 - [x] Confirm the service worker installs without browser errors.
 - [x] Confirm the game reloads and remains playable offline.
 
-## Release — pending
+## Release — complete
 
-- [ ] Commit and push the validated source.
-- [ ] Save and deploy a new public Sites version.
-- [ ] Verify the production deployment succeeded.
+- [x] Commit and push the validated source.
+- [x] Save and deploy Sites version 6 publicly.
+- [x] Verify the production deployment succeeded.
+
+## Release
+
+- Sites version: 6
+- Public URL:
+  `https://passport-dash-game.anthonyoconnorchatgp.chatgpt.site`
+- Offline verification: after the production-mode preview cached the game, its
+  server was stopped. The page reloaded successfully, started a new Country →
+  Flag round, rendered four cached flags, and reported no browser errors.
+- Production verification: the live service worker completed its initial cache
+  installation without browser errors.

@@ -13,12 +13,13 @@ a better direction. Decisions that affect later work are recorded below.
 | [06 — Adaptive trip length](milestones/06-adaptive-trip-length.md) | Region trips use each available country once, capped at ten stops | Complete |
 | [07 — Footer cleanup](milestones/07-footer-cleanup.md) | Remove the unnecessary footer claims and reclaim the page space | Complete |
 | [08 — Complete country set](milestones/08-complete-country-set.md) | Expand the game to all 195 UN member and observer states | Complete |
-| [09 — Offline PWA](milestones/09-offline-pwa.md) | Cache the complete game and all flags for offline play | In progress |
+| [09 — Offline PWA](milestones/09-offline-pwa.md) | Cache the complete game and all flags for offline play | Complete |
 
 ## Current iteration
 
-Milestone 09 is active. The installable offline shell and complete flag cache
-are implemented; build, offline browser validation, and release are pending.
+Milestone 09 is complete and publicly released. The milestone files remain the
+working record for future iterations; new decisions should extend or revise
+them rather than treating this plan as fixed.
 
 ## Decision log
 
