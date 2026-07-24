@@ -35,10 +35,18 @@ each target at most once, with ten stops as the maximum.
   length.
 - [x] Check progress and results layouts on desktop and mobile.
 
-## Public release — pending
+## Public release — complete
 
 - [x] Run the production build successfully.
-- [ ] Commit and push the validated source.
-- [ ] Package and save a new Sites version.
-- [ ] Deploy publicly with no authentication.
-- [ ] Verify production success and the public URL.
+- [x] Commit and push the validated source.
+- [x] Package and save Sites version 3.
+- [x] Deploy publicly with no authentication.
+- [x] Verify production success and the public URL.
+
+## Release
+
+- Sites version: 3
+- Public URL:
+  `https://passport-dash-game.anthonyoconnorchatgp.chatgpt.site`
+- Production verification: Oceania displayed four stops, gameplay started at
+  Stop 1 of 4 with four progress markers, and the browser reported no errors.
