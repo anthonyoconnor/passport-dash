@@ -743,13 +743,6 @@ export default function Home() {
         )}
       </main>
 
-      <footer>
-        <span>65 real countries</span>
-        <span aria-hidden="true">•</span>
-        <span>Accurate bundled flags</span>
-        <span aria-hidden="true">•</span>
-        <span>No sign-in required</span>
-      </footer>
     </div>
   );
 }

@@ -11,12 +11,12 @@ a better direction. Decisions that affect later work are recorded below.
 | [04 — Public release](milestones/04-public-release.md) | Validated build saved and deployed publicly with Sites | Complete |
 | [05 — Region, difficulty, and flag presentation](milestones/05-region-difficulty-flags.md) | Region and difficulty setup with level, upright flag artwork | Complete |
 | [06 — Adaptive trip length](milestones/06-adaptive-trip-length.md) | Region trips use each available country once, capped at ten stops | Complete |
+| [07 — Footer cleanup](milestones/07-footer-cleanup.md) | Remove the unnecessary footer claims and reclaim the page space | In progress |
 
 ## Current iteration
 
-Milestone 06 is complete and publicly released. The milestone files remain the
-working record for future iterations; new decisions should extend or revise
-them rather than treating this plan as fixed.
+Milestone 07 is active. The unnecessary footer copy has been removed; build
+validation and its replacement public release are pending.
 
 ## Decision log
 

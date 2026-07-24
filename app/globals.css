@@ -1384,20 +1384,6 @@ main {
   margin-top: 28px;
 }
 
-footer {
-  min-height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--ink-soft);
-  border-top: 1px solid rgba(18, 63, 75, 0.13);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 @media (max-width: 1080px) {
   .home-screen {
     grid-template-columns: minmax(0, 0.78fr) minmax(430px, 1.22fr);
@@ -1678,13 +1664,6 @@ footer {
     width: 100%;
   }
 
-  footer {
-    min-height: 58px;
-  }
-
-  footer span:nth-child(n + 2) {
-    display: none;
-  }
 }
 
 @media (hover: none) {
